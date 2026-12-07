@@ -1,0 +1,11 @@
+# torch 請依自己的 CUDA 版本另外安裝（見 README），這裡不鎖定
+open_clip_torch>=2.24
+transformers>=4.44
+timm
+ftfy
+numpy
+pillow
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart
+datasets>=2.19
