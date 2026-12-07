@@ -6,15 +6,13 @@
 
 完整的開發過程（為什麼做、怎麼設計、踩過的坑）：[docs/WRITEUP.md](docs/WRITEUP.md)
 
-![demo](docs/demo.png) <!-- 【待定】截圖 -->
-
 ---
 
 ## 1. 為什麼做
 
 門市商品目錄約 5 萬張商品圖。原本的查價頁只能打貨號或關鍵字，手上只有實物或照片、不知道貨號時就查不到。
 
-【待定：補上實際遇到的情境，例如誰、在什麼狀況下需要用照片查】
+現場員工常遇到客人只貼一張圖來問商品、不說是哪一款，所以想要能直接用照片查詢。
 
 目標：**一張照片 → 幾秒內列出最像的幾款**，再接回原本的查價流程。
 
@@ -73,7 +71,7 @@
 
 選 fashionSigLIP：專門在服飾資料上訓練、比大一號的 SO400M 還準，而且向量只有 768 維，推論也快。
 
-**公開資料集的結果**（本 repo 可重現）：【待定，跑完 `scripts/evaluate.py` 後填入】
+用公開資料集重現評測：`python scripts/evaluate.py --models fashion_siglip siglip_so400m clip_b32 dinov2`
 
 失敗的查詢多半是：查詢圖只拍到細節或吊牌、同款不同色（在目錄裡是不同貨號）、同品牌的相似款。另外試過「先限定品牌再搜」，只多 4～6 個百分點。
 
@@ -109,7 +107,7 @@ python -m venv .venv && .venv\Scripts\activate          # macOS/Linux: source .v
 pip install torch --index-url https://download.pytorch.org/whl/cu124   # 依自己的 CUDA 版本；CPU 版直接 pip install torch
 pip install -r requirements.txt
 
-python scripts/fetch_hf_dataset.py --limit 20000         # 下載公開資料集（【待定】資料集與授權）
+python scripts/fetch_hf_dataset.py --limit 20000         # 下載公開資料集（DeepFashion In-shop，限非商業研究用途）
 python scripts/build_index.py                            # 建索引（第一次會下載模型）
 python -m searchdemo.server                              # 開 http://127.0.0.1:8000
 ```
