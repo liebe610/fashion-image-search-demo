@@ -118,7 +118,10 @@
 
   $('file').onchange = function () { run(this.files[0]); this.value = ''; };
   document.addEventListener('paste', function (e) {
-    var items = (e.clipboardData || {}).items || [];
+    var cd = e.clipboardData;
+    // 從 Excel 複製儲存格時，剪貼簿除了文字還會附一張儲存格的 PNG；有文字就當成文字貼上
+    if (!cd || cd.getData('text/plain')) return;
+    var items = cd.items || [];
     for (var i = 0; i < items.length; i++) {
       if (items[i].type.indexOf('image/') === 0) { run(items[i].getAsFile()); break; }
     }
